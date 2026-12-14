@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue – RétroGaming Hub</title>
+  <meta name="description" content="Explorez les meilleurs jeux rétro jusqu'en 2017 : recherchez, filtrez par console, année ou génération.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/catalogue.js"></script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="logo" href="index.html">RétroGaming Hub</a>
+    <nav aria-label="Navigation principale">
+      <ul class="menu">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="catalogue.html" aria-current="page">Catalogue</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="conteneur">
+    <h1>Catalogue des jeux rétro</h1>
+
+    <form id="filtres" class="filtres" role="search" aria-label="Filtrer les jeux">
+      <div class="champ champ--recherche">
+        <label for="q">Titre ou éditeur</label>
+        <input type="search" id="q" name="q" placeholder="Rechercher un jeu…" autocomplete="off">
+      </div>
+
+      <div class="champ">
+        <label for="console">Console</label>
+        <select id="console" name="console">
+          <option value="">Toutes</option>
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="annee">Année</label>
+        <select id="annee" name="annee">
+          <option value="">Toutes</option>
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="generation">Génération</label>
+        <select id="generation" name="generation">
+          <option value="">Toutes</option>
+          <option value="8/16-bit">8/16-bit</option>
+          <option value="32/64-bit">32/64-bit</option>
+          <option value="Années 2000">Années 2000</option>
+          <option value="HD">HD</option>
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="tri">Trier par</label>
+        <select id="tri" name="tri">
+          <option value="titre">Titre (A → Z)</option>
+          <option value="annee-asc">Année (anciens d'abord)</option>
+          <option value="annee-desc">Année (récents d'abord)</option>
+          <option value="note">Note (meilleures d'abord)</option>
+        </select>
+      </div>
+
+      <button type="reset" class="bouton bouton--secondaire">Réinitialiser</button>
+    </form>
+
+    <p id="compteur" class="compteur" tabindex="-1" aria-live="polite"></p>
+    <div id="statut" class="statut" role="status">Chargement du catalogue…</div>
+
+    <ul id="grille" class="grille"></ul>
+    <nav id="pagination" class="pagination" aria-label="Pagination du catalogue"></nav>
+  </main>
+
+  <footer class="pied">
+    <p>RétroGaming Hub – les jeux vidéo rétro, des débuts jusqu'à 2017.</p>
+  </footer>
+</body>
+</html>
